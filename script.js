@@ -1,4 +1,4 @@
-const search=document.querySelector("#search");const rows=[...document.querySelectorAll("#plan-table tbody tr")];const empty=document.querySelector("#empty");search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const match=(row.dataset.search||row.textContent).toLowerCase().includes(q);row.hidden=!match;if(match)visible++;});empty.hidden=visible!==0;});document.querySelector("#year").textContent=new Date().getFullYear();
+const search=document.querySelector("#search");const rows=[...document.querySelectorAll("#plan-table tbody tr")];const empty=document.querySelector("#empty");if(search){search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const match=(row.dataset.search||row.textContent).toLowerCase().includes(q);row.hidden=!match;if(match)visible++;});if(empty)empty.hidden=visible!==0;});}const yearLabel=document.querySelector("#year");if(yearLabel)yearLabel.textContent=new Date().getFullYear();
 
 const plans=[
 {name:"YS - Gloves",amount:100,rate:1.05,cycle:5,bonus:10,commission:7,points:1},
